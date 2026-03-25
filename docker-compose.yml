@@ -1,0 +1,9 @@
+version: "3.9"
+services:
+  judge:
+    build: ./judge
+    container_name: coding-dojo-judge
+    volumes:
+      - ./judge/submissions:/app/submissions
+      - ./judge/tests:/app/tests
+    tty: true
