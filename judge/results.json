@@ -1,0 +1,378 @@
+{
+  "Des": {
+    "sample": {
+      "total": 2,
+      "passed": 2,
+      "details": [
+        {
+          "test": "input1.txt",
+          "expected": "700",
+          "actual": "700",
+          "passed": true
+        },
+        {
+          "test": "input2.txt",
+          "expected": "2000",
+          "actual": "2000",
+          "passed": true
+        }
+      ]
+    },
+    "internal": {
+      "total": 11,
+      "passed": 11,
+      "details": [
+        {
+          "test": "input1-single-ride.txt",
+          "expected": "1400",
+          "actual": "1400",
+          "passed": true
+        },
+        {
+          "test": "input10-tip-out-of-range.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/tmp_judge/Des/solution.py\", line 77, in <module>\n    main()\n  File \"/tmp_judge/Des/solution.py\", line 73, in main\n    print(maxEarnings(n, rides))\n  File \"/tmp_judge/Des/solution.py\", line 27, in maxEarnings\n    raise ValueError(\nValueError: Illegal argument: ride[0].tip must be 1 \u2264 tip \u2264 1050, got tip=100001",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input11-duplicate-rides.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/tmp_judge/Des/solution.py\", line 77, in <module>\n    main()\n  File \"/tmp_judge/Des/solution.py\", line 73, in main\n    print(maxEarnings(n, rides))\n  File \"/tmp_judge/Des/solution.py\", line 43, in maxEarnings\n    raise ValueError(f\"Illegal argument: duplicate ride at index {idx}\")\nValueError: Illegal argument: duplicate ride at index 1",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input2-ride-chain.txt",
+          "expected": "1500",
+          "actual": "1500",
+          "passed": true
+        },
+        {
+          "test": "input3-invalid-n.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/tmp_judge/Des/solution.py\", line 77, in <module>\n    main()\n  File \"/tmp_judge/Des/solution.py\", line 73, in main\n    print(maxEarnings(n, rides))\n  File \"/tmp_judge/Des/solution.py\", line 8, in maxEarnings\n    raise ValueError(f\"Illegal argument: n must be 1 \u2264 n \u2264 100000, got {n}\")\nValueError: Illegal argument: n must be 1 \u2264 n \u2264 100000, got 0",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input4-rides-null.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/tmp_judge/Des/solution.py\", line 77, in <module>\n    main()\n  File \"/tmp_judge/Des/solution.py\", line 73, in main\n    print(maxEarnings(n, rides))\n  File \"/tmp_judge/Des/solution.py\", line 11, in maxEarnings\n    raise ValueError(\nValueError: Illegal argument: rides.length must be 1 \u2264 len \u2264 30000, got 0",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input5-too-many-rides.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/tmp_judge/Des/solution.py\", line 77, in <module>\n    main()\n  File \"/tmp_judge/Des/solution.py\", line 67, in main\n    nums = list(map(int, data[1:]))\nValueError: invalid literal for int() with base 10: '[30,001'",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input6-rides-i-null.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/tmp_judge/Des/solution.py\", line 77, in <module>\n    main()\n  File \"/tmp_judge/Des/solution.py\", line 73, in main\n    print(maxEarnings(n, rides))\n  File \"/tmp_judge/Des/solution.py\", line 11, in maxEarnings\n    raise ValueError(\nValueError: Illegal argument: rides.length must be 1 \u2264 len \u2264 30000, got 0",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input7-invalid-structure.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/tmp_judge/Des/solution.py\", line 77, in <module>\n    main()\n  File \"/tmp_judge/Des/solution.py\", line 71, in main\n    rides.append([nums[i], nums[i+1], nums[i+2]])\nIndexError: list index out of range",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input8-start-greaterthan-end.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/tmp_judge/Des/solution.py\", line 77, in <module>\n    main()\n  File \"/tmp_judge/Des/solution.py\", line 73, in main\n    print(maxEarnings(n, rides))\n  File \"/tmp_judge/Des/solution.py\", line 22, in maxEarnings\n    raise ValueError(\nValueError: Illegal argument: ride[0] start/end must satisfy 1 \u2264 start < end \u2264 n, got [5, 5, 100]",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input9-end-exceeds-n.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/tmp_judge/Des/solution.py\", line 77, in <module>\n    main()\n  File \"/tmp_judge/Des/solution.py\", line 73, in main\n    print(maxEarnings(n, rides))\n  File \"/tmp_judge/Des/solution.py\", line 22, in maxEarnings\n    raise ValueError(\nValueError: Illegal argument: ride[0] start/end must satisfy 1 \u2264 start < end \u2264 n, got [1, 11, 100]",
+            "exit_code": 1
+          },
+          "passed": true
+        }
+      ]
+    }
+  },
+  "Jhorelle": {
+    "sample": {
+      "total": 2,
+      "passed": 2,
+      "details": [
+        {
+          "test": "input1.txt",
+          "expected": "700",
+          "actual": "700",
+          "passed": true
+        },
+        {
+          "test": "input2.txt",
+          "expected": "2000",
+          "actual": "2000",
+          "passed": true
+        }
+      ]
+    },
+    "internal": {
+      "total": 11,
+      "passed": 11,
+      "details": [
+        {
+          "test": "input1-single-ride.txt",
+          "expected": "1400",
+          "actual": "1400",
+          "passed": true
+        },
+        {
+          "test": "input10-tip-out-of-range.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Exception in thread \"main\" java.lang.IllegalArgumentException: Invalid tip at rides[0]\n\tat Solution.validateInputs(Solution.java:91)\n\tat Solution.maxGrabEarnings(Solution.java:41)\n\tat Solution.main(Solution.java:35)",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input11-duplicate-rides.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Exception in thread \"main\" java.lang.IllegalArgumentException: Duplicate ride detected at index 1\n\tat Solution.validateInputs(Solution.java:96)\n\tat Solution.maxGrabEarnings(Solution.java:41)\n\tat Solution.main(Solution.java:35)",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input2-ride-chain.txt",
+          "expected": "1500",
+          "actual": "1500",
+          "passed": true
+        },
+        {
+          "test": "input3-invalid-n.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Exception in thread \"main\" java.lang.IllegalArgumentException: n must be between 1 and 100000\n\tat Solution.validateInputs(Solution.java:65)\n\tat Solution.maxGrabEarnings(Solution.java:41)\n\tat Solution.main(Solution.java:35)",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input4-rides-null.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Exception in thread \"main\" java.lang.IllegalArgumentException: rides length must be between 1 and 30000\n\tat Solution.validateInputs(Solution.java:71)\n\tat Solution.maxGrabEarnings(Solution.java:41)\n\tat Solution.main(Solution.java:35)",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input5-too-many-rides.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Exception in thread \"main\" java.lang.IllegalArgumentException: rides length must be between 1 and 30000\n\tat Solution.validateInputs(Solution.java:71)\n\tat Solution.maxGrabEarnings(Solution.java:41)\n\tat Solution.main(Solution.java:35)",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input6-rides-i-null.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Exception in thread \"main\" java.lang.IllegalArgumentException: rides length must be between 1 and 30000\n\tat Solution.validateInputs(Solution.java:71)\n\tat Solution.maxGrabEarnings(Solution.java:41)\n\tat Solution.main(Solution.java:35)",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input7-invalid-structure.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Exception in thread \"main\" java.lang.IllegalArgumentException: rides length must be between 1 and 30000\n\tat Solution.validateInputs(Solution.java:71)\n\tat Solution.maxGrabEarnings(Solution.java:41)\n\tat Solution.main(Solution.java:35)",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input8-start-greaterthan-end.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Exception in thread \"main\" java.lang.IllegalArgumentException: Invalid start/end at rides[0]\n\tat Solution.validateInputs(Solution.java:88)\n\tat Solution.maxGrabEarnings(Solution.java:41)\n\tat Solution.main(Solution.java:35)",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input9-end-exceeds-n.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Exception in thread \"main\" java.lang.IllegalArgumentException: Invalid start/end at rides[0]\n\tat Solution.validateInputs(Solution.java:88)\n\tat Solution.maxGrabEarnings(Solution.java:41)\n\tat Solution.main(Solution.java:35)",
+            "exit_code": 1
+          },
+          "passed": true
+        }
+      ]
+    }
+  },
+  "team1": {
+    "sample": {
+      "total": 2,
+      "passed": 2,
+      "details": [
+        {
+          "test": "input1.txt",
+          "expected": "700",
+          "actual": "700",
+          "passed": true
+        },
+        {
+          "test": "input2.txt",
+          "expected": "2000",
+          "actual": "2000",
+          "passed": true
+        }
+      ]
+    },
+    "internal": {
+      "total": 11,
+      "passed": 4,
+      "details": [
+        {
+          "test": "input1-single-ride.txt",
+          "expected": "1400",
+          "actual": "1400",
+          "passed": true
+        },
+        {
+          "test": "input10-tip-out-of-range.txt",
+          "expected": "EXCEPTION",
+          "actual": "100401",
+          "passed": false
+        },
+        {
+          "test": "input11-duplicate-rides.txt",
+          "expected": "EXCEPTION",
+          "actual": "500",
+          "passed": false
+        },
+        {
+          "test": "input2-ride-chain.txt",
+          "expected": "1500",
+          "actual": "1500",
+          "passed": true
+        },
+        {
+          "test": "input3-invalid-n.txt",
+          "expected": "EXCEPTION",
+          "actual": "500",
+          "passed": false
+        },
+        {
+          "test": "input4-rides-null.txt",
+          "expected": "EXCEPTION",
+          "actual": "0",
+          "passed": false
+        },
+        {
+          "test": "input5-too-many-rides.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/tmp_judge/team1/solution.py\", line 5, in <module>\n    data=list(map(int,lines[1:]))\nValueError: invalid literal for int() with base 10: '[30,001'",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input6-rides-i-null.txt",
+          "expected": "EXCEPTION",
+          "actual": "0",
+          "passed": false
+        },
+        {
+          "test": "input7-invalid-structure.txt",
+          "expected": "EXCEPTION",
+          "actual": {
+            "error": "RUNTIME_EXCEPTION",
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/tmp_judge/team1/solution.py\", line 7, in <module>\n    for i in range(0,len(data),3): rides.append((data[i],data[i+1],data[i+2]))\nIndexError: list index out of range",
+            "exit_code": 1
+          },
+          "passed": true
+        },
+        {
+          "test": "input8-start-greaterthan-end.txt",
+          "expected": "EXCEPTION",
+          "actual": "100",
+          "passed": false
+        },
+        {
+          "test": "input9-end-exceeds-n.txt",
+          "expected": "EXCEPTION",
+          "actual": "1100",
+          "passed": false
+        }
+      ]
+    }
+  }
+}

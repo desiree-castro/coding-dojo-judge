@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Judge Results</title>
+
+<style>
+    body {
+        font-family: system-ui, Arial, sans-serif;
+        margin: 20px;
+        background: #f5f7fa;
+    }
+
+    h1 {
+        margin-bottom: 10px;
+    }
+
+    .team {
+        background: #fff;
+        border-radius: 8px;
+        padding: 15px 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    }
+
+    details {
+        margin: 10px 0;
+        padding: 10px;
+        background: #fafafa;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+    }
+
+    summary {
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .test {
+        padding: 10px;
+        margin-top: 10px;
+        border-left: 4px solid #ccc;
+        background: #fff;
+        border-radius: 4px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .pass {
+        border-color: #3cb371;
+    }
+
+    .fail {
+        border-color: #e74c3c;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        color: white;
+        margin-left: 5px;
+    }
+
+    .badge.pass { background: #3cb371; }
+    .badge.fail { background: #e74c3c; }
+
+    pre {
+        white-space: pre-wrap;
+        background: #f0f0f0;
+        padding: 10px;
+        border-radius: 4px;
+        font-size: 13px;
+    }
+
+</style>
+</head>
+<body>
+<h1>Judge Results</h1>
+<div id="container">Loading results...</div>
+
+<script>
+async function loadResults() {
+    try {
+        const res = await fetch("results.json");
+        const data = await res.json();
+
+        const container = document.getElementById("container");
+        container.innerHTML = "";
+
+        Object.entries(data).forEach(([team, result]) => {
+            const div = document.createElement("div");
+            div.className = "team";
+
+            div.innerHTML = `
+                <h2>${team}</h2>
+
+                <details open>
+                    <summary>Sample Tests 
+                        <span class="badge pass">${result.sample.passed}/${result.sample.total}</span>
+                    </summary>
+                    ${renderTests(result.sample.details)}
+                </details>
+
+                <details>
+                    <summary>Internal Tests 
+                        <span class="badge pass">${result.internal.passed}/${result.internal.total}</span>
+                    </summary>
+                    ${renderTests(result.internal.details)}
+                </details>
+            `;
+
+            container.appendChild(div);
+        });
+
+    } catch (e) {
+        document.getElementById("container").innerText =
+            "Error loading results.json – make sure judge.py has been run.";
+    }
+}
+
+function renderTests(tests) {
+    return tests.map(t => `
+        <div class="test ${t.passed ? "pass" : "fail"}">
+            <strong>${t.test}</strong>
+            <span class="badge ${t.passed ? "pass" : "fail"}">
+                ${t.passed ? "PASS" : "FAIL"}
+            </span>
+
+            <p><strong>Expected:</strong></p>
+            <pre>${escape(JSON.stringify(t.expected, null, 2))}</pre>
+
+            <p><strong>Actual:</strong></p>
+            <pre>${escape(JSON.stringify(t.actual, null, 2))}</pre>
+        </div>
+    `).join("");
+}
+
+function escape(str) {
+    return str.replace(/[&<>]/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;'
+    }[c]));
+}
+
+loadResults();
+</script>
+
+</body>
+</html>
