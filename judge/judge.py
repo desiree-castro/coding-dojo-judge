@@ -11,7 +11,6 @@ def build_node(file, team_dir):
     return ["node", file]
 
 def build_cpp(file, team_dir):
-    # support multi-file compile (*.cpp)
     cpp_files = glob.glob(os.path.join(team_dir, "*.cpp"))
     binary = os.path.join(team_dir, "app")
 
@@ -19,35 +18,32 @@ def build_cpp(file, team_dir):
     result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
 
     if result.returncode != 0:
-        return {"error": result.stderr}
+        return {"error": "BUILD_ERROR", "stderr": result.stderr}
     return [binary]
 
 def build_java(file, team_dir):
-    # compile all .java files
     java_files = glob.glob(os.path.join(team_dir, "*.java"))
 
     compile_cmd = ["bash", "-c", f"javac {' '.join(java_files)} -d {team_dir}"]
     result = subprocess.run(compile_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
 
     if result.returncode != 0:
-        return {"error": result.stderr}
+        return {"error": "BUILD_ERROR", "stderr": result.stderr}
 
-    # determine main class (filename without path)
     main_class = os.path.splitext(os.path.basename(file))[0]
     return ["bash", "-c", f"java -cp {team_dir} {main_class}"]
 
 def build_csharp(file, team_dir):
-    # C# requires a csproj; check for it:
     csproj = glob.glob(os.path.join(team_dir, "*.csproj"))
     if not csproj:
-        return {"error": "C# requires a .csproj project file inside the team folder."}
+        return {"error": "BUILD_ERROR", "stderr": "C# requires a .csproj file"}
 
     proj = csproj[0]
     build_cmd = ["bash", "-c", f"dotnet build {proj}"]
     result = subprocess.run(build_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
 
     if result.returncode != 0:
-        return {"error": result.stderr}
+        return {"error": "BUILD_ERROR", "stderr": result.stderr}
 
     return ["bash", "-c", f"dotnet run --project {proj}"]
 
@@ -56,16 +52,16 @@ LANG_HANDLERS = {
     ".js": build_node,
     ".cpp": build_cpp,
     ".java": build_java,
-    ".cs": build_csharp
+    ".cs": build_csharp,
 }
-
 
 # -----------------------------
 # RUN SOLUTION FOR ONE TEST
 # -----------------------------
 def run_solution(command, input_data):
+    # Build failure previously
     if isinstance(command, dict) and "error" in command:
-        return command["error"]
+        return command
 
     try:
         proc = subprocess.Popen(
@@ -75,20 +71,39 @@ def run_solution(command, input_data):
             stderr=subprocess.PIPE,
             text=True
         )
+
         try:
-            output, err = proc.communicate(input_data, timeout=3)
+            stdout, stderr = proc.communicate(input_data, timeout=3)
         except subprocess.TimeoutExpired:
             proc.kill()
-            return "TIMEOUT"
+            return {
+                "error": "TIMEOUT",
+                "stdout": "",
+                "stderr": "",
+                "exit_code": None
+            }
 
+        # Runtime failure
         if proc.returncode != 0:
-            return f"RUNTIME ERROR: {err}"
+            return {
+                "error": "RUNTIME_EXCEPTION",
+                "stdout": stdout.strip(),
+                "stderr": stderr.strip(),
+                "exit_code": proc.returncode
+            }
 
-        return output.strip()
+        # Success
+        return {
+            "stdout": stdout.strip(),
+            "stderr": "",
+            "exit_code": 0
+        }
 
     except Exception as e:
-        return f"ERROR: {e}"
-
+        return {
+            "error": "JUDGE_ERROR",
+            "exception": str(e)
+        }
 
 # -----------------------------
 # RUN TEST GROUP
@@ -105,25 +120,40 @@ def run_test_group(path, command):
         with open(test_out) as f:
             exp = f.read().strip()
 
-        act = run_solution(command, inp)
+        result = run_solution(command, inp)
+
+        # If success, extract stdout
+        if "stdout" in result and result.get("error") is None:
+            actual = result["stdout"]
+        else:
+            actual = result  # contains error dict
+
+        if exp == "EXCEPTION":
+            passed = isinstance(actual, dict) and actual.get("error") == "RUNTIME_EXCEPTION"
+        else:
+            passed = isinstance(actual, str) and actual == exp
+
         results.append({
             "test": os.path.basename(test_in),
             "expected": exp,
-            "actual": act,
-            "passed": act == exp
+            "actual": actual,
+            "passed": passed
         })
 
     return results
-
 
 # -----------------------------
 # MAIN JUDGE LOGIC
 # -----------------------------
 def main():
-    teams = os.listdir("submissions")
+    teams = [
+        t for t in os.listdir("submissions")
+        if os.path.isdir(os.path.join("submissions", t))
+    ]
+
     out = {}
 
-    # temp build directory (clean slate every run)
+    # Clean temp build directory
     if os.path.exists("/tmp_judge"):
         shutil.rmtree("/tmp_judge")
     os.makedirs("/tmp_judge", exist_ok=True)
@@ -132,16 +162,15 @@ def main():
         team_dir = f"/tmp_judge/{t}"
         os.makedirs(team_dir, exist_ok=True)
 
-        # copy submission files into isolated folder
+        # Copy into isolated sandbox
         for f in glob.glob(f"submissions/{t}/*"):
             shutil.copy(f, team_dir)
 
         files = glob.glob(f"{team_dir}/*")
         if not files:
-            out[t] = {"error": "No submission files found"}
+            out[t] = {"error": "NO_SUBMISSION_FILES"}
             continue
 
-        # detect primary file (first file ending in known extension)
         main_file = None
         for f in files:
             ext = os.path.splitext(f)[1]
@@ -150,31 +179,33 @@ def main():
                 break
 
         if not main_file:
-            out[t] = {"error": "Unsupported language"}
+            out[t] = {"error": "UNSUPPORTED_LANGUAGE"}
             continue
 
-        ext = os.path.splitext(main_file)[1]
         build_cmd = LANG_HANDLERS[ext](main_file, team_dir)
 
-        # run sample + internal tests
-        sample_results = run_test_group("tests/sample", build_cmd)
-        internal_results = run_test_group("tests/internal", build_cmd)
+        # run tests
+        sample = run_test_group("tests/sample", build_cmd)
+        internal = run_test_group("tests/internal", build_cmd)
 
         out[t] = {
             "sample": {
-                "total": len(sample_results),
-                "passed": sum(r["passed"] for r in sample_results),
-                "details": sample_results
+                "total": len(sample),
+                "passed": sum(1 for r in sample if r["passed"]),
+                "details": sample
             },
             "internal": {
-                "total": len(internal_results),
-                "passed": sum(r["passed"] for r in internal_results),
-                "details": internal_results
+                "total": len(internal),
+                "passed": sum(1 for r in internal if r["passed"]),
+                "details": internal
             }
         }
 
-    print(json.dumps(out, indent=2))
+    # Write to results.json
+    with open("results.json", "w") as f:
+        json.dump(out, f, indent=2)
 
+    print("Results saved to results.json")
 
 if __name__ == "__main__":
     main()
