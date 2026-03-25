@@ -6,4 +6,5 @@ services:
     volumes:
       - ./judge/submissions:/app/submissions
       - ./judge/tests:/app/tests
+      - ./judge:/app
     tty: true
