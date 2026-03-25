@@ -32,12 +32,8 @@ public class Solution {
         }
 
         int[][] rides = list.toArray(new int[0][]);
-        try {
-            long result = new Solution().maxGrabEarnings(n, rides);
-            System.out.println(result);
-        } catch (Exception e) {
-            System.out.println("0");
-        }
+        long result = new Solution().maxGrabEarnings(n, rides);
+        System.out.println(result);
     }
 
     public long maxGrabEarnings(int n, int[][] rides) {
